@@ -1,4 +1,3 @@
-
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
@@ -131,6 +130,23 @@ public class FinalReceiptFrame extends JFrame {
         receipt.append("               ENJOY YOUR MOVIE!\n\n");
         receipt.append("       PLEASE PRESENT THIS RECEIPT AT THE CINEMA.\n");
         receipt.append("================================================\n");
+
+        // =========================
+        // SAVE FINAL RECEIPT TO DATABASE
+        // =========================
+
+        DatabaseHelper.saveReceipt(
+            receiptNumber,
+            OrderData.getMovieName(),
+            OrderData.getCinemaNumber(),
+            OrderData.getShowtime(),
+            OrderData.getTicketType(),
+            OrderData.getTicketPrice(),
+            OrderData.getTicketQuantity(),
+            total,
+            payment,
+            receipt.getText()
+        );
 
         JScrollPane scrollPane = new JScrollPane(receipt);
         scrollPane.setBorder(
